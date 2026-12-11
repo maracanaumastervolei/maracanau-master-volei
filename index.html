@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maracanaú Master – Vôlei Masculino</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sapphire: {
+              950: '#061A3A',
+              900: '#0B3574',
+              800: '#0B4A99',
+              700: '#1360C2',
+              100: '#E6F0FD',
+              50: '#F5F9FF',
+            },
+            cyanbrand: {
+              600: '#0088A9',
+              500: '#00A3C4',
+              100: '#E0F7FC',
+              50: '#F0FBFE',
+            },
+            trophy: {
+              400: '#FACC15',
+              500: '#F59E0B',
+              600: '#D97706',
+              50: '#FFFBEB',
+            },
+            ink: {
+              900: '#0B172A',
+              700: '#334155',
+              500: '#64748B',
+            }
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFFFFF;
+      color: #0B172A;
+    }
+    .font-display {
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+    .diagonal-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(11, 74, 153, 0.03),
+        rgba(11, 74, 153, 0.03) 12px,
+        transparent 12px,
+        transparent 24px
+      );
+    }
+    .elevated-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 14px 34px -10px rgba(11, 53, 116, 0.09);
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .elevated-card:hover {
+      transform: translateY(-4px);
+      border-color: #0088A9;
+      box-shadow: 0 22px 44px -12px rgba(0, 136, 169, 0.18);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-trophy-400 selection:text-ink-900">
+
+  <!-- EMBEDDED EXACT LOGOS IN HIDDEN IMAGES SO DOM NEVER LOSES THEM -->
+  <img id="master-team-logo-src" src="./assets/img/logo-maracanau-master.jpg" alt="" class="hidden" />
+  <img id="master-antero-logo-src" src="./assets/img/logo-antero-consultoria.jpg" alt="" class="hidden" />
+
+  <!-- TOPO DE AVISO RÁPIDO -->
+  <div class="bg-gradient-to-r from-sapphire-900 via-sapphire-800 to-cyanbrand-600 text-white text-[11px] sm:text-xs font-bold py-2 px-4 text-center tracking-wide">
+    VOLEIBOL MASCULINO MASTER • CATEGORIAS 40+, 45+ E 50+ • MARACANAÚ – CEARÁ
+  </div>
+
+  <!-- NAVEGAÇÃO PRINCIPAL COM A LOGOMARCA EXATA -->
+  <header class="sticky top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3.5 group">
+        <div class="w-14 h-14 rounded-2xl bg-white p-1 shadow-md border-2 border-trophy-500 flex items-center justify-center overflow-hidden shrink-0">
+          <img src="./assets/img/logo-maracanau-master.jpg" alt="Logomarca Oficial Maracanaú Master Vôlei Masculino" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <span class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-sapphire-900 uppercase leading-none block">
+            Maracanaú <span class="text-cyanbrand-600">Master</span>
+          </span>
+          <span class="text-[11px] font-extrabold tracking-[0.2em] text-trophy-600 uppercase block mt-0.5">
+            Vôlei Masculino • Master
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-ink-700">
+        <a href="#inicio" class="hover:text-cyanbrand-600 transition">Início</a>
+        <a href="#historico" class="hover:text-cyanbrand-600 transition">Histórico</a>
+        <a href="#patrocinadores" class="hover:text-cyanbrand-600 transition">Patrocinadores</a>
+        <a href="#cadastro" class="hover:text-cyanbrand-600 transition">Cadastro</a>
+        <a href="#mensalidade" class="hover:text-cyanbrand-600 transition">Taxa Associativa</a>
+        <a href="#materiais" class="hover:text-cyanbrand-600 transition">Materiais &amp; LGPD</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openAdminModal('atletas')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sapphire-900 hover:bg-cyanbrand-600 text-white text-xs sm:text-sm font-extrabold tracking-wide transition shadow-md cursor-pointer">
+          <svg class="w-4 h-4 text-trophy-400" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span>Área da Diretoria</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="inicio" class="relative pt-14 pb-20 lg:pt-20 lg:pb-28 overflow-hidden bg-gradient-to-br from-sapphire-50 via-white to-cyanbrand-50 border-b border-slate-200">
+    <div class="absolute top-0 right-0 w-[540px] h-[540px] rounded-full bg-cyanbrand-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[440px] h-[440px] rounded-full bg-trophy-400/15 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-cyanbrand-600/30 text-cyanbrand-600 text-xs font-extrabold uppercase tracking-widest shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-trophy-500 animate-pulse"></span>
+            Esporte, Saúde &amp; Alta Performance • Maracanaú / CE
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold uppercase leading-[0.94] tracking-tight text-sapphire-950">
+            MAIS QUE UMA EQUIPE, <span class="text-transparent bg-clip-text bg-gradient-to-r from-sapphire-800 to-cyanbrand-600">UMA FAMÍLIA</span><br/>
+            UNIDA PELO VOLEIBOL MASTER.
+          </h1>
+
+          <p class="text-base sm:text-lg text-ink-700 max-w-2xl leading-relaxed">
+            O <strong class="text-sapphire-900">Maracanaú Master Vôlei Masculino</strong> reúne atletas das categorias <strong class="text-sapphire-900">40+, 45+ e 50+</strong>, unidos pela paixão pelo voleibol, pelo espírito esportivo, pela integração e pela representação oficial de Maracanaú em torneios municipais, estaduais e nacionais.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#cadastro" class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-sapphire-800 to-cyanbrand-600 hover:from-sapphire-900 hover:to-cyanbrand-600 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-xl shadow-cyanbrand-600/20 transition transform hover:-translate-y-0.5">
+              <span>Fazer Minha Inscrição</span>
+              <svg class="w-5 h-5 text-trophy-400" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </a>
+            <a href="#mensalidade" class="inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl bg-white hover:bg-trophy-50 border-2 border-slate-200 hover:border-trophy-500 text-sapphire-900 font-extrabold text-sm sm:text-base transition shadow-sm">
+              <svg class="w-5 h-5 text-trophy-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Taxa Associativa Mensal</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 max-w-xl">
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
+              <span class="font-display text-3xl sm:text-4xl font-extrabold text-sapphire-800 block">MASTER</span>
+              <span class="text-xs text-ink-500 font-bold">Categorias 40+, 45+ e 50+</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
+              <span class="font-display text-3xl sm:text-4xl font-extrabold text-cyanbrand-600 block">+ENERGIA</span>
+              <span class="text-xs text-ink-500 font-bold">Saúde &amp; Qualidade de Vida</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
+              <span class="font-display text-3xl sm:text-4xl font-extrabold text-trophy-500 block">100%</span>
+              <span class="text-xs text-ink-500 font-bold">Governança &amp; LGPD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Painel Interativo -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl shadow-sapphire-900/10 border border-slate-200 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-cyanbrand-600 via-trophy-400 to-sapphire-800"></div>
+
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-cyanbrand-600">Guia do Atleta Master</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold uppercase">
+                Elenco Ativo
+              </span>
+            </div>
+
+            <h2 class="font-display text-3xl font-extrabold uppercase text-sapphire-950 leading-tight mb-4">
+              O Vôlei Transforma Sua Rotina na Categoria Master
+            </h2>
+
+            <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-100 mb-5">
+              <button type="button" onclick="selectBenefit('saude')" id="benBtn-saude" class="py-2 px-2 rounded-xl bg-white text-sapphire-900 font-extrabold text-xs shadow-sm transition cursor-pointer">
+                Saúde &amp; Físico
+              </button>
+              <button type="button" onclick="selectBenefit('mente')" id="benBtn-mente" class="py-2 px-2 rounded-xl text-ink-500 hover:text-sapphire-900 font-bold text-xs transition cursor-pointer">
+                Mente &amp; Resenha
+              </button>
+              <button type="button" onclick="selectBenefit('gestao')" id="benBtn-gestao" class="py-2 px-2 rounded-xl text-ink-500 hover:text-sapphire-900 font-bold text-xs transition cursor-pointer">
+                Gestão Séria
+              </button>
+            </div>
+
+            <div id="benefitContent" class="space-y-4">
+              <div class="p-4 rounded-2xl bg-cyanbrand-50 border border-cyanbrand-100 flex gap-4 items-start">
+                <div class="w-10 h-10 rounded-xl bg-cyanbrand-600 text-white font-display text-xl font-extrabold flex items-center justify-center shrink-0 shadow-sm">01</div>
+                <div>
+                  <h3 class="font-extrabold text-sapphire-950 text-sm sm:text-base">Condicionamento &amp; Prevenção Articular</h3>
+                  <p class="text-xs sm:text-sm text-ink-700 mt-1 leading-relaxed">Aquecimento dirigido e ritmo adequado para atletas Master (40+, 45+ e 50+), fortalecendo joelhos, ombros e sistema cardiovascular.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-trophy-50 border border-trophy-400/40 flex gap-4 items-start">
+                <div class="w-10 h-10 rounded-xl bg-trophy-500 text-white font-display text-xl font-extrabold flex items-center justify-center shrink-0 shadow-sm">02</div>
+                <div>
+                  <h3 class="font-extrabold text-sapphire-950 text-sm sm:text-base">Agilidade, Reflexo e Vigor Físico</h3>
+                  <p class="text-xs sm:text-sm text-ink-700 mt-1 leading-relaxed">O voleibol exige tomada rápida de decisão e explosão controlada, mantendo o corpo ativo e competitivo.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-ink-500">
+              <span>Ginásios de Maracanaú • CE</span>
+              <a href="#cadastro" class="text-cyanbrand-600 hover:text-sapphire-900 font-extrabold transition">Garantir Minha Vaga &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTÓRICO OFICIAL DA EQUIPE -->
+  <section id="historico" class="py-20 bg-white border-b border-slate-200 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-8 space-y-5">
+          <span class="px-3.5 py-1 rounded-full bg-sapphire-100 text-sapphire-800 font-extrabold text-xs uppercase tracking-[0.2em]">
+            Nossa História &amp; Identidade
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-sapphire-950">
+            Histórico – Maracanaú Master Vôlei Masculino
+          </h2>
+
+          <div class="space-y-4 text-sm sm:text-base text-ink-700 leading-relaxed">
+            <p>
+              Fundada em <strong class="text-sapphire-950">09 de dezembro de 2026</strong>, a equipe <strong class="text-sapphire-950">Maracanaú Master Vôlei Masculino</strong> nasce com o propósito de fortalecer e incentivar a prática do voleibol master no município de Maracanaú, Ceará.
+            </p>
+            <p>
+              A equipe, de caráter amador, é composta por atletas das categorias <strong class="text-cyanbrand-600">40+, 45+ e 50+</strong>, unidos pela paixão pelo voleibol, pelo espírito esportivo e pelo desejo de continuar vivenciando grandes experiências dentro e fora das quadras.
+            </p>
+            <p>
+              O principal objetivo da equipe é representar o município de Maracanaú em diversos eventos esportivos, torneios, campeonatos e competições de voleibol masculino master, em âmbito municipal, estadual e nacional.
+            </p>
+            <p>
+              Além da participação em competições, a equipe busca promover a saúde, a qualidade de vida, a integração entre os atletas, o respeito, a amizade e o companheirismo, valorizando a experiência e a trajetória de cada jogador.
+            </p>
+            <p>
+              O Maracanaú Master inicia sua caminhada com determinação, compromisso e dedicação, buscando construir uma história de conquistas e contribuir para o crescimento e a valorização do esporte master.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-sapphire-900 to-cyanbrand-600 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-wide">
+              “Mais que uma equipe, uma família unida pela paixão pelo voleibol!”
+            </p>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-trophy-400 shrink-0">
+              Diretoria – Maracanaú Master Vôlei Masculino
+            </span>
+          </div>
+        </div>
+
+        <!-- Ficha Institucional de Fundação -->
+        <div class="lg:col-span-4">
+          <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-7 shadow-lg space-y-5">
+            <div class="flex items-center gap-3.5 pb-4 border-b border-slate-200">
+              <div class="w-14 h-14 rounded-2xl bg-white p-1 border-2 border-trophy-500 shadow-sm shrink-0">
+                <img src="./assets/img/logo-maracanau-master.jpg" alt="Brasão Maracanaú Master" class="w-full h-full object-contain" />
+              </div>
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-cyanbrand-600">Ficha Institucional</span>
+                <h3 class="font-display text-2xl font-extrabold uppercase text-sapphire-950 leading-none mt-1">
+                  Maracanaú Master
+                </h3>
+              </div>
+            </div>
+
+            <dl class="space-y-3.5 text-sm">
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200/80">
+                <dt class="text-[11px] font-extrabold uppercase tracking-wider text-ink-500">Fundação</dt>
+                <dd class="font-extrabold text-sapphire-950 text-base mt-0.5">09/12/2026</dd>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200/80">
+                <dt class="text-[11px] font-extrabold uppercase tracking-wider text-ink-500">Modalidade</dt>
+                <dd class="font-extrabold text-sapphire-950 text-base mt-0.5">Voleibol Masculino Master</dd>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200/80">
+                <dt class="text-[11px] font-extrabold uppercase tracking-wider text-ink-500">Categorias</dt>
+                <dd class="font-extrabold text-cyanbrand-600 text-base mt-0.5">40+, 45+ e 50+</dd>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200/80">
+                <dt class="text-[11px] font-extrabold uppercase tracking-wider text-ink-500">Município</dt>
+                <dd class="font-extrabold text-sapphire-950 text-base mt-0.5">Maracanaú – Ceará</dd>
+              </div>
+            </dl>
+
+            <p class="text-xs text-center font-bold text-ink-500 pt-1">
+              Diretoria – Maracanaú Master Vôlei Masculino
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILARES DO ATLETA MASTER -->
+  <section id="pilares" class="py-20 bg-white diagonal-stripes relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="px-3.5 py-1 rounded-full bg-cyanbrand-100 text-cyanbrand-600 font-extrabold text-xs uppercase tracking-[0.2em]">
+          Cultura Esportiva
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-sapphire-950 mt-3">
+          Disciplina Que Constrói Campeões
+        </h2>
+        <p class="text-ink-700 text-sm sm:text-base mt-3">
+          Nossa equipe une a paixão pelo voleibol cearense a regras claras de convivência, pontualidade e segurança jurídica para todos os integrantes.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="elevated-card rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-2xl bg-cyanbrand-100 text-cyanbrand-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl font-extrabold uppercase text-sapphire-950">Compromisso</h3>
+          <p class="text-sm text-ink-700 mt-2 leading-relaxed">
+            Chegada com 15 minutos de antecedência para aquecimento articular adequado, reduzindo riscos de lesões musculares.
+          </p>
+        </div>
+
+        <div class="elevated-card rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-2xl bg-trophy-50 text-trophy-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl font-extrabold uppercase text-sapphire-950">Blindagem LGPD</h3>
+          <p class="text-sm text-ink-700 mt-2 leading-relaxed">
+            Proteção rigorosa de dados pessoais, contatos de emergência e direito de imagem conforme a Lei nº 13.709/2018.
+          </p>
+        </div>
+
+        <div class="elevated-card rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-2xl bg-sapphire-100 text-sapphire-800 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl font-extrabold uppercase text-sapphire-950">Código Disciplinar</h3>
+          <p class="text-sm text-ink-700 mt-2 leading-relaxed">
+            Regras claras de respeito em quadra, gradação transparente de penalidades e direito à ampla defesa garantido.
+          </p>
+        </div>
+
+        <div class="elevated-card rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-2xl bg-trophy-50 text-trophy-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl font-extrabold uppercase text-sapphire-950">Competitividade</h3>
+          <p class="text-sm text-ink-700 mt-2 leading-relaxed">
+            Preparação tática por posição para torneios municipais, estaduais e nacionais nas categorias Master 40+, 45+ e 50+.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATROCINADORES & PARCEIROS OFICIAIS (GERENCIÁVEIS PELA DIRETORIA) -->
+  <section id="patrocinadores" class="py-20 bg-slate-50 border-t border-slate-200 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="px-3.5 py-1 rounded-full bg-trophy-400/25 text-trophy-600 font-extrabold text-xs uppercase tracking-[0.2em]">
+            Parcerias Estratégicas
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-sapphire-950 mt-3">
+            Patrocinadores &amp; Apoiadores Oficiais
+          </h2>
+          <p class="text-ink-700 text-sm sm:text-base mt-2 max-w-2xl">
+            Empresas que impulsionam o esporte adulto, a saúde preventiva e fortalecem o <strong class="text-sapphire-900">Maracanaú Master Vôlei Masculino</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 self-start md:self-auto">
+          <button type="button" onclick="openAdminModal('patrocinadores')" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-white hover:bg-cyanbrand-50 border border-slate-300 hover:border-cyanbrand-600 text-sapphire-900 font-extrabold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4 text-cyanbrand-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <span>Gerenciar Logos (ADM)</span>
+          </button>
+          <button type="button" onclick="openSponsorModal()" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-trophy-500 hover:bg-trophy-600 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-trophy-500/25 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span>Quero Ser Patrocinador</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DESTAQUE PATROCINADORES MASTER (COM ANTERO CONSULTORIA RENDERIZADA DIRETO NO HTML) -->
+      <div id="masterSponsorsContainer" class="space-y-6 mb-8">
+        <div class="rounded-3xl bg-white border-2 border-cyanbrand-600/30 shadow-xl shadow-cyanbrand-600/10 p-6 sm:p-10 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-cyanbrand-500 to-sapphire-800"></div>
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 flex flex-col items-center justify-center bg-white rounded-2xl p-6 border border-slate-100 shadow-inner">
+              <span class="px-3 py-1 rounded-full bg-cyanbrand-100 text-cyanbrand-600 text-[10px] font-extrabold uppercase tracking-widest mb-4">
+                Patrocinador Master Oficial
+              </span>
+              <img src="./assets/img/logo-antero-consultoria.jpg" alt="Antero Consultoria de Aceleração e Internacionalização de Marcas" class="max-h-28 sm:max-h-32 w-auto object-contain" />
+            </div>
+            <div class="lg:col-span-7 space-y-3 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-trophy-600">
+                <span>Parceiro Oficial • Maracanaú Master Vôlei Masculino</span>
+              </div>
+              <h3 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-sapphire-950">
+                Antero Consultoria de Aceleração e Internacionalização de Marcas
+              </h3>
+              <p class="text-sm sm:text-base text-ink-700 leading-relaxed">
+                Especialista em registro de marcas junto ao INPI, proteção jurídica de ativos intelectuais e expansão empresarial Brasil–Paraguai. Apoiadora oficial da identidade e governança do Maracanaú Master Vôlei Masculino.
+              </p>
+              <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-2.5">
+                <span class="px-3 py-1 rounded-lg bg-slate-100 text-ink-700 text-xs font-bold">Registro de Marcas INPI</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-100 text-ink-700 text-xs font-bold">Internacionalização de Negócios</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-100 text-ink-700 text-xs font-bold">Assessoria Extrajudicial</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vitrine Dinâmica dos Demais Patrocinadores & Cotas -->
+      <div id="sponsorsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- CADASTRO OFICIAL DE ATLETAS -->
+  <section id="cadastro" class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="px-3.5 py-1 rounded-full bg-sapphire-100 text-sapphire-800 font-extrabold text-xs uppercase tracking-[0.2em]">
+          Ficha Oficial de Inscrição
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-sapphire-950 mt-3">
+          Cadastro de Atletas Master
+        </h2>
+        <p class="text-ink-700 text-sm sm:text-base mt-2">
+          Preencha seus dados abaixo para ingressar no elenco (categorias 40+, 45+ e 50+) e registrar sua adesão ao Código de Ética e LGPD.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-2xl shadow-sapphire-900/10 overflow-hidden border border-slate-200">
+        <div class="bg-gradient-to-r from-sapphire-900 via-sapphire-800 to-cyanbrand-600 px-6 sm:px-8 py-5 border-b-4 border-trophy-400 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="font-display text-2xl font-extrabold uppercase text-white">Formulário Digital do Atleta</h3>
+            <p class="text-xs text-blue-100">Todos os dados são protegidos conforme a Cláusula 6ª (Lei nº 13.709/2018)</p>
+          </div>
+          <button type="button" onclick="openEthicsModal()" class="px-4 py-2.5 rounded-xl bg-trophy-400 hover:bg-trophy-500 text-sapphire-950 text-xs font-extrabold uppercase tracking-wider transition shadow-sm cursor-pointer">
+            Ler Código de Ética Completo
+          </button>
+        </div>
+
+        <form id="athleteForm" class="p-6 sm:p-8 space-y-6">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1.5">Nome Completo *</label>
+              <input type="text" id="nome" required placeholder="Ex.: Carlos Eduardo Silva" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 focus:ring-2 focus:ring-cyanbrand-600/20 outline-none text-sm font-medium" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1.5">CPF *</label>
+              <input type="text" id="cpf" required maxlength="14" placeholder="000.000.000-00" oninput="maskCPF(this)" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 focus:ring-2 focus:ring-cyanbrand-600/20 outline-none text-sm font-medium" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1.5">Data de Nascimento *</label>
+              <input type="date" id="nascimento" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 focus:ring-2 focus:ring-cyanbrand-600/20 outline-none text-sm font-medium" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1.5">Categoria Master *</label>
+              <select id="categoriaMaster" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 focus:ring-2 focus:ring-cyanbrand-600/20 outline-none text-sm font-medium">
+                <option value="Master 40+">Categoria Master 40+</option>
+                <option value="Master 45+">Categoria Master 45+</option>
+                <option value="Master 50+">Categoria Master 50+</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1.5">WhatsApp com DDD *</label>
+              <input type="text" id="telefone" required maxlength="15" placeholder="(85) 99999-9999" oninput="maskPhone(this)" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 focus:ring-2 focus:ring-cyanbrand-600/20 outline-none text-sm font-medium" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1.5">Posição Principal em Quadra *</label>
+              <select id="posicao" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 focus:ring-2 focus:ring-cyanbrand-600/20 outline-none text-sm font-medium">
+                <option value="">Selecione sua posição...</option>
+                <option value="Levantador">Levantador</option>
+                <option value="Ponteiro">Ponteiro (Passador)</option>
+                <option value="Central">Central (Meio de Rede)</option>
+                <option value="Oposto">Oposto (Saída de Rede)</option>
+                <option value="Líbero">Líbero</option>
+                <option value="Versátil / Múltiplas">Versátil / Múltiplas Posições</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1.5">Contato de Emergência (Nome e Telefone) *</label>
+              <input type="text" id="emergencia" required placeholder="Ex.: Maria Silva - (85) 98888-7777" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 focus:ring-2 focus:ring-cyanbrand-600/20 outline-none text-sm font-medium" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1.5">Restrição Médica ou Alergia</label>
+              <input type="text" id="saude" placeholder="Nenhuma / Informar se houver" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 focus:ring-2 focus:ring-cyanbrand-600/20 outline-none text-sm font-medium" />
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-cyanbrand-50 border border-cyanbrand-100 space-y-3.5">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="aceiteEtica" required class="mt-1 w-4 h-4 rounded text-cyanbrand-600 focus:ring-cyanbrand-600" />
+              <span class="text-xs sm:text-sm text-ink-700 leading-relaxed">
+                <strong class="text-sapphire-950">Adesão ao Código de Ética e Penalidades:</strong> Declaro que li e aceito integralmente o Código de Ética e Conduta Disciplinar da equipe Maracanaú Master Vôlei Masculino, comprometendo-me com a pontualidade, respeito e normas disciplinares. *
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="aceiteLgpd" required class="mt-1 w-4 h-4 rounded text-cyanbrand-600 focus:ring-cyanbrand-600" />
+              <span class="text-xs sm:text-sm text-ink-700 leading-relaxed">
+                <strong class="text-sapphire-950">Consentimento LGPD (Lei nº 13.709/2018):</strong> Autorizo o tratamento dos meus dados pessoais para fins esportivos, inscrição em campeonatos e comunicação interna, comprometendo-me ao sigilo dos dados dos demais atletas. *
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="aceiteImagem" checked class="mt-1 w-4 h-4 rounded text-cyanbrand-600 focus:ring-cyanbrand-600" />
+              <span class="text-xs sm:text-sm text-ink-700 leading-relaxed">
+                <strong class="text-sapphire-950">Uso de Imagem (Cláusula 7ª):</strong> Autorizo a captação e veiculação gratuita de fotos e vídeos de partidas e treinos nos canais oficiais da equipe.
+              </span>
+            </label>
+          </div>
+
+          <div id="formFeedback" class="hidden p-4 rounded-xl text-sm font-semibold"></div>
+
+          <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sapphire-800 to-cyanbrand-600 hover:from-sapphire-900 hover:to-cyanbrand-600 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Concluir Cadastro e Gerar Protocolo</span>
+            <svg class="w-5 h-5 text-trophy-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAL DE PAGAMENTO DA TAXA ASSOCIATIVA MENSAL -->
+  <section id="mensalidade" class="py-20 bg-gradient-to-br from-sapphire-50 via-white to-trophy-50/40 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="px-3.5 py-1 rounded-full bg-trophy-400/25 text-trophy-600 font-extrabold text-xs uppercase tracking-[0.2em]">
+          Tesouraria &amp; Transparência
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-sapphire-950 mt-3">
+          Taxa Associativa Mensal
+        </h2>
+        <p class="text-ink-700 text-sm sm:text-base mt-2">
+          Realize o pagamento da sua mensalidade via PIX e registre o comprovante para baixa na Tesouraria da Diretoria.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Card Dados PIX da Equipe -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-cyanbrand-100 text-cyanbrand-600 text-[11px] font-extrabold uppercase">
+                Pagamento Mensal • PIX
+              </span>
+              <span class="text-xs font-extrabold text-sapphire-800">Vencimento: Todo dia 10</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sapphire-900 text-white">
+              <span class="text-xs uppercase tracking-wider text-blue-200 font-bold block">Valor da Mensalidade Associativa</span>
+              <span class="font-display text-4xl sm:text-5xl font-extrabold text-trophy-400 mt-1 block" id="displayMonthlyFee">R$ 50,00</span>
+              <span class="text-[11px] text-blue-100 mt-1 block">Custeio de quadras, bolas oficiais, arbitragem e inscrições</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950">Chave PIX Oficial da Tesouraria</label>
+              <div class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-300">
+                <input type="text" id="pixKeyField" readonly value="tesouraria@maracanaumastervolei.com.br" class="w-full bg-transparent text-xs sm:text-sm font-mono font-bold text-sapphire-950 outline-none" />
+                <button type="button" onclick="copyPixKey()" class="px-3.5 py-2 rounded-lg bg-cyanbrand-600 hover:bg-sapphire-800 text-white text-xs font-extrabold uppercase shrink-0 transition cursor-pointer">
+                  Copiar
+                </button>
+              </div>
+              <p id="pixCopyAlert" class="hidden text-xs font-bold text-emerald-700">Chave PIX copiada para a área de transferência!</p>
+              <p class="text-xs text-ink-500">Favorecido: <strong class="text-ink-700" id="displayPixBeneficiary">Maracanaú Master Vôlei Masculino</strong></p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+            <strong>Importante (Cláusula 4ª):</strong> Mantenha sua taxa associativa mensal em dia para garantir prioridade na rotação de treinos e convocação para campeonatos oficiais.
+          </div>
+        </div>
+
+        <!-- Card Formulário de Confirmação / Envio de Comprovante -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl">
+          <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-sapphire-950 mb-1">
+            Registrar Pagamento &amp; Comprovante
+          </h3>
+          <p class="text-xs sm:text-sm text-ink-500 mb-5">
+            Após efetuar o PIX, informe os dados abaixo para dar baixa na sua mensalidade junto à Diretoria.
+          </p>
+
+          <form id="paymentForm" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1">Nome Completo do Atleta *</label>
+                <input type="text" id="payAtleta" required placeholder="Informe seu nome completo" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 outline-none text-sm font-medium" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1">Mês de Referência *</label>
+                <select id="payMes" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 outline-none text-sm font-medium">
+                  <option value="Dezembro / 2026" selected>Dezembro / 2026</option>
+                  <option value="Janeiro / 2027">Janeiro / 2027</option>
+                  <option value="Fevereiro / 2027">Fevereiro / 2027</option>
+                  <option value="Março / 2027">Março / 2027</option>
+                  <option value="Abril / 2027">Abril / 2027</option>
+                  <option value="Maio / 2027">Maio / 2027</option>
+                  <option value="Junho / 2027">Junho / 2027</option>
+                  <option value="Julho / 2027">Julho / 2027</option>
+                  <option value="Agosto / 2027">Agosto / 2027</option>
+                  <option value="Setembro / 2027">Setembro / 2027</option>
+                  <option value="Outubro / 2027">Outubro / 2027</option>
+                  <option value="Novembro / 2027">Novembro / 2027</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1">Valor Pago (R$) *</label>
+                <input type="text" id="payValor" required value="R$ 50,00" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 outline-none text-sm font-medium" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1">Anexar Comprovante PIX (Imagem ou PDF) *</label>
+                <input type="file" id="payReceipt" accept="image/*,.pdf" required class="w-full text-xs text-ink-700 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-trophy-400 file:text-sapphire-950 file:font-extrabold cursor-pointer bg-slate-50 border border-slate-300 rounded-xl p-1.5" />
+              </div>
+            </div>
+
+            <div id="paymentFeedback" class="hidden p-4 rounded-xl text-xs sm:text-sm font-semibold"></div>
+
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Enviar Comprovante de Pagamento</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENTRAL DE MATERIAIS & DOWNLOADS DA DIRETORIA -->
+  <section id="materiais" class="py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="px-3.5 py-1 rounded-full bg-cyanbrand-100 text-cyanbrand-600 font-extrabold text-xs uppercase tracking-[0.2em]">
+            Transparência &amp; Governança
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-sapphire-950 mt-3">
+            Central de Materiais Oficiais
+          </h2>
+          <p class="text-ink-700 text-sm sm:text-base mt-2 max-w-2xl">
+            Documentos, regulamentos, termos editáveis e comunicados disponibilizados diretamente pela Diretoria para download imediato dos atletas.
+          </p>
+        </div>
+
+        <button type="button" onclick="openEthicsModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-trophy-50 border border-slate-300 hover:border-trophy-500 text-sapphire-900 text-xs font-extrabold uppercase tracking-wider transition shadow-sm self-start md:self-auto cursor-pointer">
+          <svg class="w-4 h-4 text-cyanbrand-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+          <span>Visualizar Código Online</span>
+        </button>
+      </div>
+
+      <div id="materialsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ INSTITUCIONAL -->
+  <footer class="bg-white border-t border-slate-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-white p-1 border-2 border-trophy-500 shadow-sm overflow-hidden shrink-0">
+          <img src="./assets/img/logo-maracanau-master.jpg" alt="Logomarca Oficial Maracanaú Master" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <p class="font-display text-xl font-extrabold uppercase text-sapphire-950">Maracanaú Master Vôlei Masculino</p>
+          <p class="text-xs text-ink-500 font-medium">Categorias Master 40+, 45+ e 50+ • Maracanaú – Ceará • Proteção de Dados (LGPD)</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-xs font-bold text-ink-700">
+        <a href="#inicio" class="hover:text-cyanbrand-600 transition">Início</a>
+        <a href="#historico" class="hover:text-cyanbrand-600 transition">Histórico</a>
+        <a href="#patrocinadores" class="hover:text-cyanbrand-600 transition">Patrocinadores</a>
+        <a href="#mensalidade" class="hover:text-cyanbrand-600 transition">Taxa Associativa</a>
+        <a href="#materiais" class="hover:text-cyanbrand-600 transition">Downloads</a>
+        <button type="button" onclick="openAdminModal('atletas')" class="text-cyanbrand-600 font-extrabold hover:text-sapphire-900 transition cursor-pointer">Painel Diretoria</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: SEJA UM PATROCINADOR -->
+  <div id="sponsorModal" class="fixed inset-0 z-50 hidden bg-sapphire-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-ink-900 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border-2 border-trophy-400">
+      <div class="bg-sapphire-900 px-6 py-4 flex items-center justify-between border-b-4 border-trophy-400">
+        <div>
+          <h3 class="font-display text-2xl font-extrabold uppercase text-white">Seja Parceiro Oficial</h3>
+          <p class="text-xs text-trophy-400 font-semibold">Maracanaú Master Vôlei Masculino</p>
+        </div>
+        <button type="button" onclick="closeSponsorModal()" class="text-white/80 hover:text-white p-1 cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="sponsorInterestForm" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-sapphire-950 mb-1">Nome da Empresa / Marca *</label>
+          <input type="text" id="spEmpresa" required placeholder="Ex.: Clínica Ortopédica Maracanaú" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-cyanbrand-600 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-sapphire-950 mb-1">Responsável &amp; WhatsApp *</label>
+          <input type="text" id="spContato" required placeholder="Ex.: Dr. Roberto - (85) 99999-0000" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-cyanbrand-600 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-sapphire-950 mb-1">Modalidade de Apoio *</label>
+          <select id="spCota" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-cyanbrand-600 outline-none">
+            <option value="Patrocinador Master (Peito Uniforme)">Patrocinador Master (Destaque Principal)</option>
+            <option value="Patrocinador Ouro (Manga / Costas)">Patrocinador Ouro (Uniformes &amp; Banners)</option>
+            <option value="Apoiador Esportivo / Saúde">Apoiador Esportivo / Saúde / Fisioterapia</option>
+          </select>
+        </div>
+        <div id="sponsorFeedback" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold"></div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-cyanbrand-600 hover:bg-sapphire-800 text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md cursor-pointer">
+          Enviar Proposta para Diretoria
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LEITURA DO CÓDIGO DE ÉTICA E PENALIDADES -->
+  <div id="ethicsModal" class="fixed inset-0 z-50 hidden bg-sapphire-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-ink-900 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden border-2 border-trophy-400">
+      <div class="bg-sapphire-900 px-6 py-4 flex items-center justify-between border-b-4 border-trophy-400">
+        <div>
+          <h3 class="font-display text-2xl font-extrabold uppercase text-white">Código de Ética, LGPD e Penalidades</h3>
+          <p class="text-xs text-trophy-400 font-semibold">Maracanaú Master – Vôlei Masculino</p>
+        </div>
+        <button type="button" onclick="closeEthicsModal()" class="text-white/80 hover:text-white p-1 cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm leading-relaxed">
+        <div class="p-4 rounded-xl bg-cyanbrand-50 border-l-4 border-cyanbrand-600">
+          <p class="font-extrabold text-sapphire-950">Cláusula 1ª e 2ª – Identidade e Abrangência</p>
+          <p class="text-ink-700 mt-1">Aplica-se a todos os atletas das categorias Master (40+, 45+ e 50+), comissão técnica, diretores e convidados em treinos, rachas, torneios e grupos oficiais de WhatsApp.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-cyanbrand-50 border-l-4 border-cyanbrand-600">
+          <p class="font-extrabold text-sapphire-950">Cláusula 4ª – Pontualidade e Compromisso Financeiro</p>
+          <p class="text-ink-700 mt-1">É dever comparecer com antecedência mínima de 15 minutos para aquecimento e manter em dia a taxa associativa mensal e rateios de quadra, sob pena de bloqueio na rotação.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-cyanbrand-50 border-l-4 border-cyanbrand-600">
+          <p class="font-extrabold text-sapphire-950">Cláusula 6ª e 7ª – Proteção de Dados (LGPD – Lei nº 13.709/2018) e Imagem</p>
+          <p class="text-ink-700 mt-1">É terminantemente proibido compartilhar contatos, documentos ou dados médicos de colegas de equipe para fins comerciais ou externos. A divulgação de imagens vexatórias é vedada.</p>
+        </div>
+        <div>
+          <p class="font-extrabold text-sapphire-950 mb-2">Cláusula 8ª – Gradação das Penalidades Disciplinares:</p>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-sapphire-900 text-white">
+                <tr>
+                  <th class="p-3">Grau</th>
+                  <th class="p-3">Conduta</th>
+                  <th class="p-3">Penalidade</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3 font-bold text-amber-700 bg-amber-50">LEVE</td>
+                  <td class="p-3">Atrasos recorrentes; desistência sem aviso; uniforme incompleto.</td>
+                  <td class="p-3 font-semibold">Advertência e perda de prioridade na rotação.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-orange-700 bg-orange-50">MÉDIA</td>
+                  <td class="p-3">Reincidência; discussões acaloradas; inadimplência &gt; 15 dias.</td>
+                  <td class="p-3 font-semibold">Suspensão de 1 a 4 semanas sem isenção financeira.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-red-700 bg-red-50">GRAVE</td>
+                  <td class="p-3">Ofensas morais; uso de álcool; vazamento de dados (LGPD).</td>
+                  <td class="p-3 font-semibold">Suspensão de 30 a 90 dias ou Desligamento Sumário.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-red-900 bg-red-100">GRAVÍSSIMA</td>
+                  <td class="p-3">Agressão física; preconceito; fraude de categoria etária; dano material.</td>
+                  <td class="p-3 font-semibold">Expulsão Definitiva e medidas legais cabíveis.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-slate-100 border-t border-slate-200 flex justify-between items-center">
+        <button type="button" onclick="downloadWordTerm()" class="px-4 py-2 rounded-xl bg-cyanbrand-600 hover:bg-sapphire-800 text-white text-xs font-extrabold cursor-pointer">
+          Baixar Documento Word (.doc)
+        </button>
+        <button type="button" onclick="closeEthicsModal()" class="px-5 py-2 rounded-xl bg-slate-300 hover:bg-slate-400 text-ink-900 text-xs font-extrabold cursor-pointer">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ÁREA DA DIRETORIA E ADMINISTRADORES -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-sapphire-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-ink-900 rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border-2 border-trophy-400">
+      <div class="bg-sapphire-900 px-6 py-4 flex items-center justify-between border-b-4 border-trophy-400">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-trophy-400 text-sapphire-950 flex items-center justify-center font-extrabold">
+            ADM
+          </div>
+          <div>
+            <h3 class="font-display text-2xl font-extrabold uppercase text-white">Painel Executivo da Diretoria</h3>
+            <p class="text-xs text-blue-100">Gestão de Elenco Master, Tesouraria Mensal, Logos de Patrocinadores e Materiais</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="text-white/80 hover:text-white p-1 cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tela de Login Admin -->
+      <div id="adminLoginView" class="p-8 sm:p-12 max-w-md mx-auto w-full text-center space-y-5">
+        <div class="w-16 h-16 rounded-2xl bg-cyanbrand-100 text-cyanbrand-600 flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <h4 class="font-display text-3xl font-extrabold uppercase text-sapphire-950">Acesso Restrito à Diretoria</h4>
+        <p class="text-xs text-ink-700">Digite a chave de acesso administrativo para gerenciar atletas, mensalidades, logos de patrocinadores e materiais.</p>
+        <input type="password" id="adminPassInput" onkeydown="if(event.key==='Enter') authenticateAdmin()" placeholder="Senha da Diretoria (padrão: master)" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-cyanbrand-600 outline-none text-sm text-center" />
+        <p id="adminLoginError" class="hidden text-xs text-red-600 font-bold">Senha incorreta. Utilize: master</p>
+        <button type="button" onclick="authenticateAdmin()" class="w-full py-3.5 rounded-xl bg-sapphire-800 hover:bg-cyanbrand-600 text-white font-extrabold text-sm uppercase tracking-wider transition shadow-md cursor-pointer">
+          Entrar no Painel
+        </button>
+      </div>
+
+      <!-- Dashboard Admin Autenticado -->
+      <div id="adminDashboardView" class="hidden flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50">
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
+          <button type="button" onclick="switchAdminTab('atletas')" id="tabBtn-atletas" class="px-4 py-2 rounded-xl bg-sapphire-800 text-white text-xs font-extrabold uppercase shadow-sm cursor-pointer">
+            Atletas (<span id="countAtletas">0</span>)
+          </button>
+          <button type="button" onclick="switchAdminTab('tesouraria')" id="tabBtn-tesouraria" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-ink-700 hover:text-cyanbrand-600 text-xs font-extrabold uppercase cursor-pointer">
+            Tesouraria &amp; PIX (<span id="countPagamentos">0</span>)
+          </button>
+          <button type="button" onclick="switchAdminTab('patrocinadores')" id="tabBtn-patrocinadores" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-ink-700 hover:text-cyanbrand-600 text-xs font-extrabold uppercase cursor-pointer">
+            Patrocinadores &amp; Logos
+          </button>
+          <button type="button" onclick="switchAdminTab('arquivos')" id="tabBtn-arquivos" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-ink-700 hover:text-cyanbrand-600 text-xs font-extrabold uppercase cursor-pointer">
+            Materiais
+          </button>
+          <button type="button" onclick="switchAdminTab('disciplinar')" id="tabBtn-disciplinar" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-ink-700 hover:text-cyanbrand-600 text-xs font-extrabold uppercase cursor-pointer">
+            Disciplinar
+          </button>
+          <button type="button" onclick="switchAdminTab('integracoes')" id="tabBtn-integracoes" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-ink-700 hover:text-cyanbrand-600 text-xs font-extrabold uppercase cursor-pointer">
+            WhatsApp &amp; Google Sheets
+          </button>
+          <button type="button" onclick="exportAthletesCSV()" class="ml-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase shadow-sm cursor-pointer">
+            Exportar Planilha (CSV)
+          </button>
+        </div>
+
+        <!-- TAB 1: ATLETAS -->
+        <div id="adminTab-atletas" class="space-y-4">
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-sapphire-900 text-white uppercase">
+                <tr>
+                  <th class="p-3">Atleta</th>
+                  <th class="p-3">Categoria / Posição</th>
+                  <th class="p-3">WhatsApp</th>
+                  <th class="p-3">Emergência / Saúde</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="adminAthletesTable" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: TESOURARIA & TAXA ASSOCIATIVA -->
+        <div id="adminTab-tesouraria" class="hidden grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h4 class="font-display text-xl font-extrabold uppercase text-sapphire-900">Configurar Cobrança PIX</h4>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Chave PIX da Tesouraria</label>
+              <input type="text" id="cfgPixKey" value="tesouraria@maracanaumastervolei.com.br" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Valor Mensal (R$)</label>
+              <input type="text" id="cfgPixValue" value="R$ 50,00" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Favorecido</label>
+              <input type="text" id="cfgPixHolder" value="Maracanaú Master Vôlei Masculino" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+            </div>
+            <button type="button" onclick="savePixConfig()" class="w-full py-2.5 rounded-xl bg-cyanbrand-600 hover:bg-sapphire-800 text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer">
+              Atualizar Dados de Pagamento
+            </button>
+          </div>
+
+          <div class="md:col-span-8 space-y-3">
+            <h4 class="font-display text-xl font-extrabold uppercase text-sapphire-950">Comprovantes Recebidos dos Atletas</h4>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-sapphire-900 text-white uppercase">
+                  <tr>
+                    <th class="p-3">Atleta</th>
+                    <th class="p-3">Referência / Valor</th>
+                    <th class="p-3">Comprovante</th>
+                    <th class="p-3">Situação</th>
+                    <th class="p-3 text-right">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="adminPaymentsTable" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PATROCINADORES & LOGOS -->
+        <div id="adminTab-patrocinadores" class="hidden grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="spFormTitle" class="font-display text-xl font-extrabold uppercase text-sapphire-900">Cadastrar Empresa &amp; Logo</h4>
+              <button type="button" id="cancelEditSpBtn" onclick="resetSponsorForm()" class="hidden text-xs font-bold text-red-600 hover:underline cursor-pointer">Cancelar Edição</button>
+            </div>
+            <input type="hidden" id="editSpId" value="" />
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Nome da Empresa *</label>
+              <input type="text" id="newSpName" placeholder="Ex.: Academia Força & Vôlei" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-cyanbrand-600 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Cota / Categoria *</label>
+              <select id="newSpTier" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-cyanbrand-600 outline-none">
+                <option value="PATROCINADOR MASTER">Patrocinador Master (Destaque Amplo)</option>
+                <option value="PATROCINADOR OURO">Patrocinador Ouro</option>
+                <option value="APOIADOR OFICIAL">Apoiador Oficial</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Segmento / Descrição *</label>
+              <input type="text" id="newSpDesc" placeholder="Ex.: Fisioterapia Esportiva & Reabilitação" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-cyanbrand-600 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Arquivo da Logomarca (PNG, JPG, WEBP ou SVG)</label>
+              <input type="file" id="newSpLogo" accept="image/*" onchange="previewSponsorLogo(this)" class="w-full text-xs text-ink-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-trophy-400 file:text-sapphire-950 file:font-extrabold cursor-pointer" />
+              <div id="spLogoPreviewBox" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border border-dashed border-cyanbrand-600/50 flex flex-col items-center">
+                <span class="text-[10px] font-bold uppercase text-cyanbrand-600 mb-1.5">Pré-visualização da Logo</span>
+                <img id="spLogoPreviewImg" alt="Prévia da Logo" class="max-h-20 object-contain rounded" />
+              </div>
+            </div>
+            <button type="button" onclick="saveSponsorEntry()" id="saveSpBtn" class="w-full py-3 rounded-xl bg-cyanbrand-600 hover:bg-sapphire-800 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer">
+              Salvar Patrocinador no Site
+            </button>
+          </div>
+
+          <div class="md:col-span-7 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-xl font-extrabold uppercase text-sapphire-950">Empresas &amp; Logos Ativas</h4>
+              <span class="text-[11px] font-semibold text-ink-500">Clique em "Trocar Logo / Editar" para atualizar</span>
+            </div>
+            <div id="adminSponsorsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: PUBLICAR MATERIAIS -->
+        <div id="adminTab-arquivos" class="hidden grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h4 class="font-display text-xl font-extrabold uppercase text-sapphire-900">Disponibilizar Novo Arquivo</h4>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Título do Documento *</label>
+              <input type="text" id="newMatTitle" placeholder="Ex.: Tabela Copa Maracanaú Master" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Categoria *</label>
+              <select id="newMatCat" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                <option value="Regulamento & LGPD">Regulamento &amp; LGPD</option>
+                <option value="Calendário & Jogos">Calendário &amp; Jogos</option>
+                <option value="Prestação de Contas">Prestação de Contas</option>
+                <option value="Uniformes & Identidade">Uniformes &amp; Identidade</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Descrição Curta *</label>
+              <textarea id="newMatDesc" rows="2" placeholder="Resumo do conteúdo para os atletas..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Anexar Arquivo (PDF, DOCX, XLSX ou Imagem)</label>
+              <input type="file" id="newMatFile" class="w-full text-xs text-ink-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-trophy-400 file:text-sapphire-950 file:font-extrabold" />
+            </div>
+            <button type="button" onclick="publishNewMaterial()" class="w-full py-3 rounded-xl bg-cyanbrand-600 hover:bg-sapphire-800 text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer">
+              Publicar na Central de Downloads
+            </button>
+          </div>
+
+          <div class="md:col-span-7 space-y-3">
+            <h4 class="font-display text-xl font-extrabold uppercase text-sapphire-950">Materiais Publicados Atualmente</h4>
+            <div id="adminMaterialsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: COMISSÃO DISCIPLINAR -->
+        <div id="adminTab-disciplinar" class="hidden space-y-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm grid sm:grid-cols-4 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Atleta</label>
+              <input type="text" id="discAtleta" placeholder="Nome do atleta" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Grau (Cláusula 8ª)</label>
+              <select id="discGrau" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs">
+                <option value="LEVE">Leve (Advertência)</option>
+                <option value="MÉDIA">Média (Suspensão 1-4 sem.)</option>
+                <option value="GRAVE">Grave (Suspensão 30-90d / Deslig.)</option>
+                <option value="GRAVÍSSIMA">Gravíssima (Expulsão)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Ocorrência</label>
+              <input type="text" id="discMotivo" placeholder="Descrição objetiva" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+            </div>
+            <button type="button" onclick="addDisciplinaryLog()" class="py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs uppercase cursor-pointer">
+              Registrar Ocorrência
+            </button>
+          </div>
+          <div id="disciplinaryList" class="space-y-2"></div>
+        </div>
+
+        <!-- TAB 6: INTEGRAÇÃO WHATSAPP & GOOGLE SHEETS (PARA GITHUB PAGES) -->
+        <div id="adminTab-integracoes" class="hidden grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h4 class="font-display text-xl font-extrabold uppercase text-sapphire-900">Canais de Recebimento Online (GitHub)</h4>
+            <p class="text-xs text-ink-600 leading-relaxed">
+              Como o GitHub Pages hospeda páginas estáticas, configure abaixo o <strong>WhatsApp Oficial da Diretoria</strong> e/ou a URL de um <strong>Google Apps Script</strong> para receber inscrições, comprovantes PIX e propostas de patrocínio em tempo real no seu celular e na planilha.
+            </p>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">WhatsApp Oficial da Diretoria (com DDI 55 + DDD) *</label>
+              <input type="text" id="cfgAdminWhatsapp" placeholder="Ex.: 5585999990000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-mono" />
+              <span class="text-[11px] text-ink-500">Ao concluir o cadastro, comprovante PIX ou proposta de patrocínio, o usuário terá envio direto para este WhatsApp.</span>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">URL do Google Apps Script / Planilha (Opcional)</label>
+              <input type="url" id="cfgWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-mono" />
+              <span class="text-[11px] text-ink-500">Envia automaticamente os dados preenchidos para uma aba no Google Sheets.</span>
+            </div>
+            <button type="button" onclick="saveIntegrationConfig()" class="w-full py-3 rounded-xl bg-cyanbrand-600 hover:bg-sapphire-800 text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-sm">
+              Salvar Configurações de Envio
+            </button>
+            <p id="intSaveFeedback" class="hidden text-xs font-bold text-emerald-700">Configurações de WhatsApp e Google Sheets salvas!</p>
+          </div>
+
+          <div class="md:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-xl font-extrabold uppercase text-sapphire-950">Script Pronto para Google Sheets</h4>
+              <button type="button" onclick="copyAppsScriptCode()" class="px-3 py-1.5 rounded-lg bg-trophy-400 hover:bg-trophy-500 text-sapphire-950 text-xs font-extrabold uppercase cursor-pointer">
+                Copiar Script
+              </button>
+            </div>
+            <p class="text-xs text-ink-600">
+              No Google Drive, abra uma Planilha &gt; <strong>Extensões &gt; Apps Script</strong>, cole o código abaixo, clique em <strong>Implantar &gt; Nova implantação &gt; App da Web</strong> (Acesso: <em>Qualquer pessoa</em>) e cole a URL gerada ao lado:
+            </p>
+            <textarea id="appsScriptSnippet" readonly rows="10" class="w-full p-3 rounded-xl bg-slate-900 text-emerald-300 font-mono text-[11px] leading-relaxed outline-none">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var data = JSON.parse(e.postData.contents);
+  var sheetName = data.tipo || 'Registros';
+  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(Object.keys(data));
+  }
+  sheet.appendRow(Object.values(data));
+  return ContentService.createTextOutput(JSON.stringify({status: 'ok'}))
+    .setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
