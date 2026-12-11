@@ -1406,10 +1406,19 @@
               <input type="text" id="newSpDesc" placeholder="Ex.: Fisioterapia Esportiva" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-ink-700 mb-1">Arquivo da Logomarca (PNG, JPG, WEBP)</label>
-              <input type="file" id="newSpLogo" accept="image/*" onchange="previewSponsorLogo(this)" class="w-full text-xs text-ink-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-trophy-400 file:text-sapphire-950 file:font-extrabold cursor-pointer" />
-              <div id="spLogoPreviewBox" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border border-dashed border-cyanbrand-600/50 flex flex-col items-center">
-                <img id="spLogoPreviewImg" alt="Prévia da Logo" class="max-h-20 object-contain rounded" />
+              <label class="block text-xs font-bold text-ink-700 mb-1">Tipo de Mídia do Patrocínio (Imagem ou Vídeo)</label>
+              <select id="newSpMediaType" onchange="updateSponsorMediaPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold">
+                <option value="image">Imagem / Logomarca</option>
+                <option value="video">Vídeo (Google Drive, YouTube ou MP4)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Arquivo da Logomarca ou Vídeo (Opcional)</label>
+              <input type="file" id="newSpLogo" accept="image/*,video/mp4,video/webm" onchange="previewSponsorLogo(this)" class="w-full text-xs text-ink-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-trophy-400 file:text-sapphire-950 file:font-extrabold cursor-pointer" />
+              <label class="block text-xs font-bold text-ink-700 mt-2.5 mb-1">Ou Cole o Link do Google Drive / URL (Imagem ou Vídeo)</label>
+              <input type="text" id="newSpMediaUrl" oninput="updateSponsorMediaPreview()" placeholder="Ex.: https://drive.google.com/file/d/.../view ou link de imagem/vídeo" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-mono" />
+              <div id="spLogoPreviewBox" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border border-dashed border-cyanbrand-600/50 flex flex-col items-center justify-center">
+                <div id="spLogoPreviewInner" class="w-full flex items-center justify-center"></div>
               </div>
             </div>
             <button type="button" onclick="saveSponsorEntry()" id="saveSpBtn" class="w-full py-3 rounded-xl bg-cyanbrand-600 hover:bg-sapphire-800 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm cursor-pointer">
@@ -1935,17 +1944,57 @@ function doPost(e) {
 
   <!-- SCRIPT INLINE COMPLETO E TESTADO (SEM DEPENDÊNCIA EXTERNA) -->
   <script>
+    function extractGoogleDriveId(url) {
+      if (!url || typeof url !== 'string') return '';
+      const trimmed = url.trim();
+      const m1 = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1 && m1[1]) return m1[1];
+      const m2 = trimmed.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+      if (m2 && m2[1]) return m2[1];
+      const m3 = trimmed.match(/drive\.google\.com\/uc\?(?:[^&]+&)*id=([a-zA-Z0-9_-]+)/);
+      if (m3 && m3[1]) return m3[1];
+      const m4 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (trimmed.indexOf('drive.google.com') >= 0 && m4 && m4[1]) return m4[1];
+      return '';
+    }
+
+    function isVideoMediaSource(src, mediaType) {
+      if (mediaType === 'video') return true;
+      if (!src || typeof src !== 'string') return false;
+      const s = src.trim().toLowerCase();
+      return s.startsWith('data:video/') ||
+        /\.(mp4|webm|ogg|mov)(\?|#|$)/i.test(s) ||
+        s.includes('youtube.com/watch') ||
+        s.includes('youtu.be/') ||
+        s.includes('youtube.com/shorts/') ||
+        s.includes('vimeo.com/');
+    }
+
+    function getVideoEmbedUrl(url) {
+      if (!url || typeof url !== 'string') return '';
+      const trimmed = url.trim();
+      if (typeof getYouTubeEmbedUrl === 'function') {
+        const yt = getYouTubeEmbedUrl(trimmed);
+        if (yt) return yt;
+      }
+      const driveId = extractGoogleDriveId(trimmed);
+      if (driveId) {
+        return `https://drive.google.com/file/d/${driveId}/preview`;
+      }
+      const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vimeoMatch && vimeoMatch[1]) {
+        return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+      }
+      return '';
+    }
+
     function normalizeMediaSrc(src) {
       if (!src || typeof src !== 'string') return EXACT_TEAM_LOGO;
       const trimmed = src.trim();
       if (!trimmed) return EXACT_TEAM_LOGO;
-      const driveMatch1 = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (driveMatch1 && driveMatch1[1]) {
-        return 'https://drive.google.com/thumbnail?id=' + driveMatch1[1] + '&sz=w1200';
-      }
-      const driveMatch2 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (trimmed.indexOf('drive.google.com') >= 0 && driveMatch2 && driveMatch2[1]) {
-        return 'https://drive.google.com/thumbnail?id=' + driveMatch2[1] + '&sz=w1200';
+      const driveId = extractGoogleDriveId(trimmed);
+      if (driveId) {
+        return `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`;
       }
       return trimmed;
     }
@@ -2398,7 +2447,9 @@ function doPost(e) {
 
       if (!logoWrap) return;
       logoWrap.innerHTML = sp.logo
-        ? `<img src="${sp.logo}" alt="${sp.nome}" class="max-h-full max-w-full object-contain slide-fade" / onerror="this.onerror=null; this.style.display='none';">`
+        ? (isVideoMediaSource(sp.logo, sp.mediaType)
+            ? `<span class="px-2.5 py-1 rounded-lg bg-cyanbrand-100 text-cyanbrand-800 font-display text-base font-extrabold uppercase text-center leading-tight">Vídeo • ${sp.nome}</span>`
+            : `<img src="${normalizeMediaSrc(sp.logo)}" alt="${sp.nome}" class="max-h-full max-w-full object-contain slide-fade" onerror="this.onerror=null; this.style.display='none';" />`)
         : `<span class="font-display text-lg font-extrabold uppercase text-sapphire-900 text-center leading-tight">${sp.nome}</span>`;
 
       tierEl.textContent = sp.tier;
@@ -2525,9 +2576,9 @@ function doPost(e) {
 
       const slot = document.getElementById('lbMediaSlot');
       if (item.mediaType === 'video') {
-        const ytEmbed = getYouTubeEmbedUrl(item.url);
-        if (ytEmbed) {
-          slot.innerHTML = `<div class="w-full aspect-video"><iframe src="${ytEmbed}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+        const embedUrl = getVideoEmbedUrl(item.url);
+        if (embedUrl) {
+          slot.innerHTML = `<div class="w-full aspect-video"><iframe src="${embedUrl}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
         } else {
           slot.innerHTML = `<video src="${item.url}" controls autoplay class="max-h-[70vh] w-full bg-black"></video>`;
         }
@@ -2680,14 +2731,14 @@ function doPost(e) {
       const ev = loadEventsData().find(item => item.id === eventId);
       if (!ev) return;
       const waDigits = (integrationConfig.whatsapp || '5585999990000').replace(/\D/g, '') || '5585999990000';
-      const msg = `Olá, Maracanaú Master Vôlei! Tenho interesse/dúvida sobre o evento:\n*${ev.title}* (${ev.type} - ${ev.financeMode || 'Solidário'})\nData: ${formatEventDateBR(ev.date)}${ev.time ? ' às ' + ev.time : ''}\nLocal: ${ev.location || 'Maracanaú – CE'}`;
+      const msg = `Olá, Maracanaú Master Vôlei! Tenho interesse/dúvida sobre o evento:\n*${ev.title}* (${ev.type} - ${ev.financeMode || 'Solidário'})\nData: ${formatEventDateBR(ev.date)} • ${formatEventTimeBR(ev.time)}\nLocal: ${ev.location || 'Maracanaú – CE'}`;
       window.open(`https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
     function shareEventToInstagram(eventId) {
       const ev = loadEventsData().find(item => item.id === eventId);
       if (!ev) return;
-      const msg = `Olá, Maracanaú Master Vôlei! Tenho interesse/dúvida sobre o evento: ${ev.title} (${ev.type}) - Data: ${formatEventDateBR(ev.date)}${ev.time ? ' às ' + ev.time : ''} - Local: ${ev.location || 'Maracanaú – CE'}.`;
+      const msg = `Olá, Maracanaú Master Vôlei! Tenho interesse/dúvida sobre o evento: ${ev.title} (${ev.type}) - Data: ${formatEventDateBR(ev.date)} às ${formatEventTimeBR(ev.time)} - Local: ${ev.location || 'Maracanaú – CE'}.`;
       if (navigator.clipboard) {
         navigator.clipboard.writeText(msg).catch(() => {});
       }
@@ -2919,10 +2970,7 @@ function doPost(e) {
               <span class="px-3 py-1 rounded-full bg-cyanbrand-100 text-cyanbrand-600 text-[10px] font-extrabold uppercase tracking-widest mb-4">
                 Patrocinador Master Oficial
               </span>
-              ${sp.logo
-                ? `<img src="${sp.logo}" alt="${sp.nome}" class="max-h-28 sm:max-h-32 w-auto object-contain" / onerror="this.onerror=null; this.style.display='none';">`
-                : `<div class="px-6 py-4 rounded-2xl bg-sapphire-50 border border-sapphire-100 font-display text-3xl font-extrabold uppercase text-sapphire-900 text-center">${sp.nome}</div>`
-              }
+              ${renderSponsorMediaNode(sp, 'max-h-28 sm:max-h-32')}
             </div>
             <div class="lg:col-span-7 space-y-3 text-center lg:text-left">
               <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-trophy-600">
@@ -2965,11 +3013,8 @@ function doPost(e) {
               <span class="inline-block px-3 py-1 rounded-full bg-sapphire-100 text-sapphire-800 text-[10px] font-extrabold uppercase tracking-wider">
                 ${sp.tier}
               </span>
-              <div class="mt-4 mb-3 flex items-center justify-center h-20">
-                ${sp.logo
-                  ? `<img src="${sp.logo}" alt="${sp.nome}" class="max-h-20 max-w-full object-contain rounded-lg" / onerror="this.onerror=null; this.style.display='none';">`
-                  : `<div class="px-4 py-2.5 rounded-xl bg-sapphire-50 border border-sapphire-100 font-display text-2xl font-extrabold uppercase tracking-wide text-sapphire-900">${sp.nome}</div>`
-                }
+              <div class="mt-4 mb-3 flex items-center justify-center min-h-[5rem]">
+                ${renderSponsorMediaNode(sp, 'max-h-20 max-w-full')}
               </div>
             </div>
             <p class="text-xs text-ink-700 font-medium leading-relaxed border-t border-slate-100 pt-3">
@@ -3909,16 +3954,74 @@ function doPost(e) {
       `).join('');
     }
 
-    function previewSponsorLogo(input) {
-      const box = document.getElementById('spLogoPreviewBox');
-      const img = document.getElementById('spLogoPreviewImg');
-      if (input.files && input.files[0]) {
-        compressImageFile(input.files[0], 600, dataUrl => {
-          pendingSponsorLogoData = dataUrl;
-          img.src = dataUrl;
-          box.classList.remove('hidden');
-        });
+    function renderSponsorMediaNode(sp, sizeClass) {
+      const raw = (sp && sp.logo) ? String(sp.logo).trim() : '';
+      if (!raw) {
+        return `<div class="px-4 py-2.5 rounded-xl bg-sapphire-50 border border-sapphire-100 font-display text-2xl font-extrabold uppercase tracking-wide text-sapphire-900 text-center">${sp.nome}</div>`;
       }
+      const isVid = isVideoMediaSource(raw, sp.mediaType);
+      if (isVid) {
+        const embedUrl = getVideoEmbedUrl(raw);
+        if (embedUrl) {
+          return `<div class="w-full max-w-xs aspect-video rounded-xl overflow-hidden bg-black border border-slate-200"><iframe src="${embedUrl}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+        }
+        return `<video src="${raw}" controls class="w-full max-w-xs max-h-36 rounded-xl bg-black object-contain"></video>`;
+      }
+      const imgSrc = normalizeMediaSrc(raw);
+      return `<img src="${imgSrc}" alt="${sp.nome}" class="${sizeClass || 'max-h-24 max-w-full'} w-auto object-contain rounded-lg" onerror="this.onerror=null; this.style.display='none';" />`;
+    }
+
+    function updateSponsorMediaPreview() {
+      const box = document.getElementById('spLogoPreviewBox');
+      const inner = document.getElementById('spLogoPreviewInner');
+      const typeSel = document.getElementById('newSpMediaType');
+      const urlInput = document.getElementById('newSpMediaUrl');
+      if (!box || !inner) return;
+
+      const mediaType = typeSel ? typeSel.value : 'image';
+      const urlVal = urlInput ? urlInput.value.trim() : '';
+      const activeSrc = pendingSponsorLogoData || urlVal;
+
+      if (!activeSrc) {
+        box.classList.add('hidden');
+        inner.innerHTML = '';
+        return;
+      }
+
+      box.classList.remove('hidden');
+      const isVid = isVideoMediaSource(activeSrc, mediaType);
+      if (isVid) {
+        const embed = getVideoEmbedUrl(activeSrc);
+        if (embed) {
+          inner.innerHTML = `<div class="w-full aspect-video max-h-36 rounded-lg overflow-hidden bg-black"><iframe src="${embed}" class="w-full h-full border-0" allowfullscreen></iframe></div>`;
+        } else {
+          inner.innerHTML = `<video src="${activeSrc}" controls class="max-h-32 w-full rounded-lg bg-black"></video>`;
+        }
+      } else {
+        inner.innerHTML = `<img src="${normalizeMediaSrc(activeSrc)}" alt="Prévia da Mídia" class="max-h-24 object-contain rounded-lg" />`;
+      }
+    }
+
+    function previewSponsorLogo(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.type && file.type.startsWith('video/')) {
+        const typeSel = document.getElementById('newSpMediaType');
+        if (typeSel) typeSel.value = 'video';
+        const reader = new FileReader();
+        reader.onload = ev => {
+          pendingSponsorLogoData = ev.target.result;
+          updateSponsorMediaPreview();
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+      const typeSel = document.getElementById('newSpMediaType');
+      if (typeSel) typeSel.value = 'image';
+      compressImageFile(file, 600, dataUrl => {
+        pendingSponsorLogoData = dataUrl;
+        updateSponsorMediaPreview();
+      });
     }
 
     function editSponsor(id) {
@@ -3928,19 +4031,19 @@ function doPost(e) {
       document.getElementById('newSpName').value = sp.nome;
       document.getElementById('newSpTier').value = sp.tier === 'SEJA PARCEIRO' ? 'PATROCINADOR OURO' : sp.tier;
       document.getElementById('newSpDesc').value = sp.descricao;
-      document.getElementById('spFormTitle').textContent = "Editar Empresa / Trocar Logo";
-      document.getElementById('saveSpBtn').textContent = "Atualizar Empresa e Logo";
+      document.getElementById('spFormTitle').textContent = "Editar Empresa / Trocar Mídia";
+      document.getElementById('saveSpBtn').textContent = "Atualizar Empresa e Mídia";
       document.getElementById('cancelEditSpBtn').classList.remove('hidden');
 
-      pendingSponsorLogoData = sp.logo || null;
-      const box = document.getElementById('spLogoPreviewBox');
-      const img = document.getElementById('spLogoPreviewImg');
-      if (sp.logo) {
-        img.src = sp.logo;
-        box.classList.remove('hidden');
-      } else {
-        box.classList.add('hidden');
-      }
+      const rawMedia = sp.logo || '';
+      const isData = rawMedia.startsWith('data:');
+      const detectedType = isVideoMediaSource(rawMedia, sp.mediaType) ? 'video' : 'image';
+      const typeSel = document.getElementById('newSpMediaType');
+      const urlInput = document.getElementById('newSpMediaUrl');
+      if (typeSel) typeSel.value = detectedType;
+      if (urlInput) urlInput.value = isData ? '' : rawMedia;
+      pendingSponsorLogoData = isData ? rawMedia : null;
+      updateSponsorMediaPreview();
     }
 
     function resetSponsorForm() {
@@ -3949,10 +4052,16 @@ function doPost(e) {
       document.getElementById('newSpTier').value = 'PATROCINADOR MASTER';
       document.getElementById('newSpDesc').value = '';
       document.getElementById('newSpLogo').value = '';
+      const typeSel = document.getElementById('newSpMediaType');
+      const urlInput = document.getElementById('newSpMediaUrl');
+      if (typeSel) typeSel.value = 'image';
+      if (urlInput) urlInput.value = '';
       document.getElementById('spFormTitle').textContent = "Cadastrar Empresa & Logo";
       document.getElementById('saveSpBtn').textContent = "Salvar Patrocinador no Site";
       document.getElementById('cancelEditSpBtn').classList.add('hidden');
       document.getElementById('spLogoPreviewBox').classList.add('hidden');
+      const inner = document.getElementById('spLogoPreviewInner');
+      if (inner) inner.innerHTML = '';
       pendingSponsorLogoData = null;
     }
 
@@ -3961,6 +4070,11 @@ function doPost(e) {
       const nome = document.getElementById('newSpName').value.trim();
       const tier = document.getElementById('newSpTier').value;
       const descricao = document.getElementById('newSpDesc').value.trim();
+      const typeSel = document.getElementById('newSpMediaType');
+      const urlInput = document.getElementById('newSpMediaUrl');
+      const mediaType = typeSel ? typeSel.value : 'image';
+      const typedUrl = urlInput ? urlInput.value.trim() : '';
+      const finalLogo = pendingSponsorLogoData || typedUrl || null;
 
       if (!nome || !descricao) {
         alert('Informe o nome e a descrição da empresa.');
@@ -3968,9 +4082,9 @@ function doPost(e) {
       }
 
       if (editId) {
-        sponsors = sponsors.map(s => s.id === editId ? { ...s, nome, tier, descricao, logo: pendingSponsorLogoData, available: false } : s);
+        sponsors = sponsors.map(s => s.id === editId ? { ...s, nome, tier, descricao, logo: finalLogo, mediaType, available: false } : s);
       } else {
-        sponsors.unshift({ id: 'sp-' + Date.now(), nome, tier, descricao, logo: pendingSponsorLogoData, available: false });
+        sponsors.unshift({ id: 'sp-' + Date.now(), nome, tier, descricao, logo: finalLogo, mediaType, available: false });
       }
 
       saveAll();
@@ -3984,30 +4098,35 @@ function doPost(e) {
 
     function renderAdminSponsors() {
       const list = document.getElementById('adminSponsorsList');
-      list.innerHTML = sponsors.map(s => `
+      list.innerHTML = sponsors.map(s => {
+        const isVid = s.logo && isVideoMediaSource(s.logo, s.mediaType);
+        const thumbHtml = !s.logo
+          ? `<span class="text-[9px] font-bold text-slate-400 uppercase text-center leading-tight">Sem Mídia</span>`
+          : isVid
+            ? `<span class="text-[9px] font-extrabold text-cyanbrand-600 uppercase text-center leading-tight">Vídeo</span>`
+            : `<img src="${normalizeMediaSrc(s.logo)}" alt="${s.nome}" class="max-h-full max-w-full object-contain" />`;
+        return `
         <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-between gap-3">
           <div class="flex items-center gap-3.5 min-w-0">
             <div class="w-16 h-12 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center p-1 shrink-0 overflow-hidden">
-              ${s.logo
-                ? `<img src="${s.logo}" alt="${s.nome}" class="max-h-full max-w-full object-contain" />`
-                : `<span class="text-[9px] font-bold text-slate-400 uppercase text-center leading-tight">Sem Logo</span>`
-              }
+              ${thumbHtml}
             </div>
             <div class="min-w-0">
-              <span class="text-[10px] font-extrabold uppercase text-trophy-600">${s.tier}</span>
+              <span class="text-[10px] font-extrabold uppercase text-trophy-600">${s.tier}${isVid ? ' • VÍDEO' : ''}</span>
               <p class="font-bold text-sm text-sapphire-950 truncate">${s.nome}</p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="editSponsor('${s.id}')" class="px-3 py-1.5 rounded-lg bg-sapphire-800 hover:bg-cyanbrand-600 text-white text-xs font-bold transition cursor-pointer">
-              Trocar Logo / Editar
+              Trocar Mídia / Editar
             </button>
             <button type="button" onclick="deleteSponsor('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition cursor-pointer">
               Excluir
             </button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function deleteSponsor(id) {
@@ -4337,14 +4456,20 @@ function doPost(e) {
     function formatEventTimeBR(rawTime) {
       if (!rawTime) return 'A confirmar';
       const str = String(rawTime).trim();
-      const hmMatch = str.match(/(?:^|[T\s])(\d{2}:\d{2})(?::\d{2})?/);
-      if (hmMatch && !str.includes('1899-12-30')) return hmMatch[1];
+      if (!str) return 'A confirmar';
+      const directHM = str.match(/^(\d{1,2}:\d{2})(?::\d{2})?$/);
+      if (directHM) {
+        const parts = directHM[1].split(':');
+        return `${String(parts[0]).padStart(2, '0')}:${parts[1]}`;
+      }
       const parsed = new Date(str);
       if (!isNaN(parsed.getTime())) {
         const hh = String(parsed.getHours()).padStart(2, '0');
         const mm = String(parsed.getMinutes()).padStart(2, '0');
         return `${hh}:${mm}`;
       }
+      const hmMatch = str.match(/(?:^|[T\s])(\d{2}:\d{2})(?::\d{2})?/);
+      if (hmMatch) return hmMatch[1];
       return str;
     }
 
@@ -4390,7 +4515,7 @@ function doPost(e) {
                         <span class="px-2.5 py-0.5 rounded-full bg-sapphire-100 text-sapphire-900 text-[10px] font-extrabold uppercase">${ev.type}</span>
                         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${modeBadge}">${ev.financeMode || 'Solidário'}</span>
                       </div>
-                      <span class="text-[11px] font-extrabold text-sapphire-900">${formatEventDateBR(ev.date)}${ev.time ? ' • ' + ev.time : ''}</span>
+                      <span class="text-[11px] font-extrabold text-sapphire-900">${formatEventDateBR(ev.date)} • ${formatEventTimeBR(ev.time)}</span>
                     </div>
 
                     <h3 class="font-display text-2xl font-extrabold uppercase text-sapphire-950 leading-tight">${ev.title}</h3>
@@ -4561,41 +4686,6 @@ function doPost(e) {
       syncAdminChange('events', 'upsert', entryObj);
       resetEventForm();
       renderEventsUI();
-    }
-
-    
-    function openEventDetailsModal(eventId) {
-      const ev = loadEventsData().find(item => item.id === eventId);
-      if (!ev) return;
-      const isPaid = ev.financeMode === 'Pago';
-      document.getElementById('edModalBadges').textContent = `${ev.type} • ${ev.financeMode || 'Solidário'}`;
-      document.getElementById('edModalTitle').textContent = ev.title || '';
-      document.getElementById('edModalBanner').src = ev.bannerUrl || EXACT_TEAM_LOGO;
-      document.getElementById('edModalDateTime').textContent = `${formatEventDateBR(ev.date)}${ev.time ? ' • ' + ev.time : ''}`;
-      document.getElementById('edModalFeeLabel').textContent = getEventFeeLabelText(ev.type, ev.financeMode || 'Solidário');
-      document.getElementById('edModalFeeValue').textContent = isPaid ? (ev.feeValue || 'A consultar') : 'Solidário';
-      document.getElementById('edModalLocation').textContent = ev.location || 'Maracanaú – CE';
-
-      const descBox = document.getElementById('edModalDescBox');
-      descBox.textContent = ev.description || 'Sem descrição adicional cadastrada.';
-
-      const obsBox = document.getElementById('edModalObsBox');
-      if (ev.observations) {
-        obsBox.innerHTML = `<strong class="font-extrabold uppercase text-[11px] text-cyanbrand-600 block mb-1">Observações</strong>${ev.observations}`;
-        obsBox.classList.remove('hidden');
-      } else {
-        obsBox.classList.add('hidden');
-      }
-
-      document.getElementById('edModalMapsLink').href = buildMapsHref(ev);
-      document.getElementById('edModalWaBtn').onclick = () => shareEventToWhatsapp(ev.id);
-      document.getElementById('edModalIgBtn').onclick = () => shareEventToInstagram(ev.id);
-      document.getElementById('eventDetailsModal').classList.remove('hidden');
-    }
-
-    function closeEventDetailsModal() {
-      const modal = document.getElementById('eventDetailsModal');
-      if (modal) modal.classList.add('hidden');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
