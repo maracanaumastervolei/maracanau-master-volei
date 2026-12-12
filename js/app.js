@@ -24,7 +24,15 @@ function bindVisibilityRefresh() {
   });
 }
 
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator) || (location.protocol !== 'https:' && location.hostname !== 'localhost')) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Service worker não registrado:', err));
+  });
+}
+
 async function startApp() {
+  registerServiceWorker();
   bindPublicForms();
   bindGlobalKeys();
   bindVisibilityRefresh();
