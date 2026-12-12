@@ -91,3 +91,13 @@ body {
   font-size: 0.75rem;
   font-weight: 700;
 }
+
+/* Body text is justified; elements with an explicit Tailwind alignment class (centered labels, empty states) keep it. */
+p,
+li,
+blockquote {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
