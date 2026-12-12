@@ -35,6 +35,20 @@ function syncContactLinks() {
     if (whatsapp) waLink.href = whatsappLink(`Olá, gostaria de falar com a diretoria do ${TEAM_NAME}.`);
   }
   if (byId('hubWhatsappText')) byId('hubWhatsappText').textContent = whatsapp ? `+${whatsapp}` : '';
+  if (byId('hubInstagramText')) byId('hubInstagramText').textContent = instagramHandle(instagramUrl);
+
+  const floatWhatsapp = byId('floatWhatsappLink');
+  if (floatWhatsapp) {
+    toggleHidden(floatWhatsapp, !whatsapp);
+    if (whatsapp) floatWhatsapp.href = whatsappLink(`Olá, vim pelo site e gostaria de falar com a diretoria do ${TEAM_NAME}.`);
+  }
+  const floatInstagram = byId('floatInstagramLink');
+  if (floatInstagram) floatInstagram.href = instagramUrl;
+}
+
+function instagramHandle(url) {
+  const match = String(url || '').match(/instagram\.com\/([^/?#]+)/i);
+  return match ? `@${match[1]}` : url;
 }
 
 function openContactHubModal() {

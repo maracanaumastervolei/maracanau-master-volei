@@ -164,7 +164,12 @@ function copyToClipboard(text) {
   area.style.opacity = '0';
   document.body.appendChild(area);
   area.select();
-  const ok = document.execCommand('copy');
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (err) {
+    ok = false;
+  }
   area.remove();
   return ok ? Promise.resolve() : Promise.reject(new Error('Não foi possível copiar.'));
 }
