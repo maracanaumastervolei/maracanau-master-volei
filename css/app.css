@@ -1,0 +1,93 @@
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #ffffff;
+  color: #0b172a;
+}
+
+.font-display { font-family: 'Barlow Condensed', sans-serif; }
+
+.diagonal-stripes {
+  background-image: repeating-linear-gradient(-45deg, rgba(11, 74, 153, 0.03), rgba(11, 74, 153, 0.03) 12px, transparent 12px, transparent 24px);
+}
+
+.elevated-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 14px 34px -10px rgba(11, 53, 116, 0.09);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.elevated-card:hover {
+  transform: translateY(-4px);
+  border-color: #0088a9;
+  box-shadow: 0 22px 44px -12px rgba(0, 136, 169, 0.18);
+}
+
+.slide-fade { animation: fade-slide 0.5s ease-in-out; }
+
+@keyframes fade-slide {
+  from { opacity: 0.35; transform: scale(1.01); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.is-busy {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.is-busy::after {
+  content: '';
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.55em;
+  vertical-align: -0.12em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast-region {
+  position: fixed;
+  right: 1rem;
+  bottom: 5.25rem;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 16px 32px -12px rgba(6, 26, 58, 0.35);
+  border: 1px solid transparent;
+  animation: toast-in 0.25s ease-out;
+}
+
+.toast--success { background: #ecfdf5; color: #064e3b; border-color: #6ee7b7; }
+.toast--error { background: #fef2f2; color: #7f1d1d; border-color: #fca5a5; }
+.toast--info { background: #eff6ff; color: #0b3574; border-color: #93c5fd; }
+.toast.is-leaving { opacity: 0; transform: translateY(6px); transition: all 0.2s ease-in; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sync-banner {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
