@@ -8,6 +8,7 @@ function bindGlobalKeys() {
       photoLightbox: closeLightbox,
       eventDetailsModal: closeEventDetailsModal,
       contactHubModal: closeContactHubModal,
+      registrationSuccessModal: closeRegistrationSuccess,
       sponsorModal: closeSponsorModal,
       ethicsModal: closeEthicsModal,
       adminModal: closeAdminModal

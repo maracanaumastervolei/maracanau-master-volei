@@ -28,6 +28,7 @@ async function submitAthleteForm(event) {
     categoria: fieldValue('categoriaMaster'),
     posicao: fieldValue('posicao'),
     telefone: fieldValue('telefone'),
+    email: fieldValue('emailAtleta'),
     emergencia: fieldValue('emergencia'),
     saude: fieldValue('saude') || 'Nenhuma',
     imagemAutorizada: byId('aceiteImagem').checked,
@@ -46,9 +47,16 @@ async function submitAthleteForm(event) {
     return;
   }
 
+  if (athlete.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(athlete.email)) {
+    setInlineFeedback(feedback, '<p>E-mail inválido. Confira o endereço ou deixe o campo em branco.</p>', 'error');
+    byId('emailAtleta').focus();
+    return;
+  }
+
   const result = await runWithButton(submitButtonOf(form), () => apiClient.post('register_athlete', { data: athlete }), { busyLabel: 'Enviando cadastro...' });
   if (!result) return;
 
+  const registeredAt = new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
   const summary = [
     `NOVO CADASTRO – ${TEAM_NAME.toUpperCase()}`,
     `Protocolo: ${result.protocolo}`,
@@ -60,12 +68,61 @@ async function submitAthleteForm(event) {
   setInlineFeedback(feedback, `
     <div>
       <p class="font-extrabold text-base">Cadastro registrado com sucesso!</p>
-      <p class="mt-1">Protocolo LGPD &amp; Adesão: <strong class="font-mono bg-emerald-200 px-2 py-0.5 rounded">${escapeHtml(result.protocolo)}</strong></p>
-      <p class="mt-1 text-xs">Sua ficha já está na base da diretoria. Se quiser, avise também pelos canais abaixo.</p>
+      <p class="mt-1">Protocolo: <strong class="font-mono bg-emerald-200 px-2 py-0.5 rounded">${escapeHtml(result.protocolo)}</strong></p>
+      <p class="mt-1 text-xs">Sua ficha já está na base da diretoria.</p>
     </div>
-    ${contactActionsHtml(mailtoLink(`Novo Cadastro de Atleta – ${athlete.nome} (${result.protocolo})`, summary), summary.join('\n'), { mail: 'Avisar por e-mail', whatsapp: 'Avisar no WhatsApp da diretoria' })}
   `, 'success');
+  showRegistrationSuccess(athlete, result.protocolo, registeredAt, summary, result.emailSent);
   form.reset();
+}
+
+let lastRegistrationReceipt = '';
+
+function registrationReceiptText(athlete, protocolo, registeredAt) {
+  return [
+    `✅ COMPROVANTE DE CADASTRO – ${TEAM_NAME.toUpperCase()}`,
+    `Protocolo: ${protocolo}`,
+    `Atleta: ${athlete.nome}`,
+    `Categoria: ${athlete.categoria}`,
+    `Posição: ${athlete.posicao}`,
+    `Data: ${registeredAt}`,
+    'Cadastro recebido pela diretoria.'
+  ].join('\n');
+}
+
+function showRegistrationSuccess(athlete, protocolo, registeredAt, summary, emailSent) {
+  lastRegistrationReceipt = registrationReceiptText(athlete, protocolo, registeredAt);
+  byId('regSuccessProtocol').textContent = protocolo;
+  const rows = [['Atleta', athlete.nome], ['Categoria', athlete.categoria], ['Posição', athlete.posicao], ['Data', registeredAt]];
+  byId('regSuccessDetails').innerHTML = rows.map(([label, value]) => `
+    <dt class="font-bold text-ink-500">${escapeHtml(label)}</dt>
+    <dd class="col-span-2 font-semibold text-ink-900">${escapeHtml(value)}</dd>
+  `).join('');
+  const emailNote = byId('regSuccessEmail');
+  toggleHidden(emailNote, !athlete.email);
+  if (athlete.email) {
+    emailNote.textContent = emailSent
+      ? `Enviamos uma cópia deste comprovante para ${athlete.email}. Se não encontrar, olhe também a caixa de spam.`
+      : `Não conseguimos enviar o e-mail para ${athlete.email} agora, mas o cadastro está registrado. Guarde este comprovante.`;
+    emailNote.className = `text-xs font-semibold rounded-xl px-3 py-2 ${emailSent ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'}`;
+  }
+  byId('regSuccessWhatsapp').href = `https://wa.me/?text=${encodeURIComponent(lastRegistrationReceipt)}`;
+  const notify = byId('regSuccessNotify');
+  const notifyHref = whatsappLink(summary.join('\n'));
+  toggleHidden(notify, !notifyHref);
+  if (notifyHref) notify.href = notifyHref;
+  openModal('registrationSuccessModal');
+}
+
+function closeRegistrationSuccess() { closeModal('registrationSuccessModal'); }
+
+async function copyRegistrationReceipt(button) {
+  try {
+    await copyToClipboard(lastRegistrationReceipt);
+    showToast('Comprovante copiado. Cole onde quiser guardar.', 'success');
+  } catch (err) {
+    showToast('Não foi possível copiar. Tire um print desta tela.', 'error');
+  }
 }
 
 async function submitPaymentForm(event) {

@@ -528,6 +528,12 @@
             </div>
 
             <div class="sm:col-span-2">
+              <label for="emailAtleta" class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1.5">E-mail (para receber o comprovante)</label>
+              <input type="email" id="emailAtleta" maxlength="120" autocomplete="email" placeholder="seuemail@exemplo.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 focus:ring-2 focus:ring-cyanbrand-600/20 outline-none text-sm font-medium" />
+              <p class="text-[11px] text-ink-500 mt-1">Opcional. Se preencher, você recebe a confirmação do cadastro por e-mail.</p>
+            </div>
+
+            <div class="sm:col-span-2">
               <label class="block text-xs font-extrabold uppercase tracking-wider text-sapphire-950 mb-1.5">Restrição Médica ou Alergia</label>
               <input type="text" id="saude" placeholder="Nenhuma / Informar se houver" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-cyanbrand-600 focus:ring-2 focus:ring-cyanbrand-600/20 outline-none text-sm font-medium" />
             </div>
@@ -1602,6 +1608,34 @@
       </svg>
       <span>Fale Conosco</span>
     </button>
+  </div>
+
+  <!-- MODAL: COMPROVANTE DE CADASTRO DO ATLETA -->
+  <div id="registrationSuccessModal" data-modal role="dialog" aria-modal="true" aria-labelledby="regSuccessTitle" class="fixed inset-0 z-50 hidden bg-sapphire-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-ink-900 rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-trophy-400">
+      <div class="bg-emerald-600 px-6 py-5 text-center">
+        <div class="mx-auto w-16 h-16 rounded-full bg-white flex items-center justify-center shadow">
+          <svg class="w-9 h-9 text-emerald-600" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 id="regSuccessTitle" class="font-display text-3xl font-extrabold uppercase text-white mt-3">Cadastro concluído!</h3>
+        <p class="text-sm text-emerald-50 font-semibold">Sua ficha foi recebida pela diretoria.</p>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="text-center">
+          <p class="text-xs font-bold uppercase tracking-wider text-ink-500">Número do protocolo</p>
+          <p id="regSuccessProtocol" class="font-mono text-2xl font-extrabold text-sapphire-900 bg-emerald-50 border border-emerald-300 rounded-xl py-2 mt-1"></p>
+        </div>
+        <dl id="regSuccessDetails" class="grid grid-cols-3 gap-x-3 gap-y-2 text-sm"></dl>
+        <p id="regSuccessEmail" class="hidden text-xs font-semibold rounded-xl px-3 py-2"></p>
+        <p class="text-xs text-ink-700">Guarde este comprovante. Ele mostra que seu cadastro foi finalizado e serve para tirar qualquer dúvida com a diretoria.</p>
+        <div class="grid gap-2.5">
+          <a id="regSuccessWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition">Guardar comprovante no meu WhatsApp</a>
+          <button type="button" onclick="copyRegistrationReceipt(this)" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sapphire-800 hover:bg-sapphire-900 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer">Copiar comprovante</button>
+          <a id="regSuccessNotify" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 font-extrabold text-xs uppercase tracking-wider transition">Avisar no WhatsApp da diretoria</a>
+          <button type="button" onclick="closeRegistrationSuccess()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink-700 font-extrabold text-xs uppercase tracking-wider cursor-pointer">Fechar</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="toastRegion" class="toast-region" aria-live="polite"></div>
