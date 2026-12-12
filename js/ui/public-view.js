@@ -447,7 +447,7 @@ function renderSponsors() {
 
 function materialLink(material) {
   const driveId = extractDriveFileId(material.fileData);
-  if (driveId) return `https://drive.google.com/file/d/${driveId}/view`;
+  if (driveId) return `https://drive.google.com/uc?export=download&id=${driveId}`;
   return safeUrl(material.fileData, '');
 }
 
