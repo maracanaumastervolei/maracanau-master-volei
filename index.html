@@ -439,6 +439,7 @@
               <span id="spRotatorTier" class="px-2.5 py-0.5 rounded-full bg-cyanbrand-100 text-cyanbrand-600 text-[10px] font-extrabold uppercase">Patrocinador Master</span>
               <h3 id="spRotatorName" class="font-display text-2xl font-extrabold uppercase text-sapphire-950 mt-1">Antero Consultoria de Aceleração e Internacionalização de Marcas</h3>
               <p id="spRotatorDesc" class="text-xs text-ink-700">Registro de marcas junto ao INPI e expansão empresarial Brasil–Paraguai.</p>
+              <div id="spRotatorLink"></div>
             </div>
           </div>
           <div id="spRotatorDots" class="flex items-center gap-1.5 shrink-0"></div>
@@ -1339,6 +1340,20 @@
                 <img id="spLogoPreviewImg" alt="Prévia da Logo" class="max-h-20 object-contain rounded" />
               </div>
             </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+              <label class="block text-xs font-bold text-ink-700">Ao clicar na logo, abrir:</label>
+              <div class="grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="Destino do clique na logo">
+                <label class="cursor-pointer"><input type="radio" name="spLinkType" value="" class="peer sr-only" checked onchange="onSponsorLinkTypeChange()" /><span class="block text-center px-1 py-2 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold uppercase text-ink-700 peer-checked:bg-sapphire-900 peer-checked:text-white peer-checked:border-sapphire-900 peer-focus-visible:ring-2 peer-focus-visible:ring-cyanbrand-600">Nada</span></label>
+                <label class="cursor-pointer"><input type="radio" name="spLinkType" value="site" class="peer sr-only" onchange="onSponsorLinkTypeChange()" /><span class="block text-center px-1 py-2 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold uppercase text-ink-700 peer-checked:bg-sapphire-900 peer-checked:text-white peer-checked:border-sapphire-900 peer-focus-visible:ring-2 peer-focus-visible:ring-cyanbrand-600">Site</span></label>
+                <label class="cursor-pointer"><input type="radio" name="spLinkType" value="whatsapp" class="peer sr-only" onchange="onSponsorLinkTypeChange()" /><span class="block text-center px-1 py-2 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold uppercase text-ink-700 peer-checked:bg-sapphire-900 peer-checked:text-white peer-checked:border-sapphire-900 peer-focus-visible:ring-2 peer-focus-visible:ring-cyanbrand-600">WhatsApp</span></label>
+                <label class="cursor-pointer"><input type="radio" name="spLinkType" value="instagram" class="peer sr-only" onchange="onSponsorLinkTypeChange()" /><span class="block text-center px-1 py-2 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold uppercase text-ink-700 peer-checked:bg-sapphire-900 peer-checked:text-white peer-checked:border-sapphire-900 peer-focus-visible:ring-2 peer-focus-visible:ring-cyanbrand-600">Instagram</span></label>
+              </div>
+              <div id="spLinkFieldBox" class="hidden space-y-1.5">
+                <input type="text" id="newSpLink" oninput="updateSponsorLinkPreview()" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm" />
+                <p id="spLinkHelp" class="text-[11px] text-ink-500"></p>
+                <p id="spLinkStatus" class="text-[11px] font-bold"></p>
+              </div>
+            </div>
             <button type="button" onclick="saveSponsorEntry(this)" id="saveSpBtn" class="w-full py-3 rounded-xl bg-cyanbrand-600 hover:bg-sapphire-800 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm cursor-pointer">
               Salvar Patrocinador no Site
             </button>
@@ -1647,6 +1662,7 @@
   <script src="js/core/media.js" defer></script>
   <script src="js/core/api.js" defer></script>
   <script src="js/core/store.js" defer></script>
+  <script src="js/core/sponsor-links.js" defer></script>
   <script src="js/ui/feedback.js" defer></script>
   <script src="js/ui/carousel.js" defer></script>
   <script src="js/ui/contact.js" defer></script>
