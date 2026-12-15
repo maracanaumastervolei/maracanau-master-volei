@@ -115,14 +115,16 @@ function renderSponsorSlide(sponsor, index, items) {
     byId('spRotatorDots').innerHTML = '';
     return;
   }
-  byId('spRotatorLogoWrap').innerHTML = sponsorLogoHtml(
+  byId('spRotatorLogoWrap').innerHTML = sponsorLinkWrap(sponsor, sponsorLogoHtml(
     sponsor,
     'max-h-full max-w-full object-contain slide-fade',
     'font-display text-lg font-extrabold uppercase text-sapphire-900 text-center leading-tight'
-  );
+  ), 'flex items-center justify-center w-full h-full');
   byId('spRotatorTier').textContent = sponsor.tier;
   byId('spRotatorName').textContent = sponsor.nome;
   byId('spRotatorDesc').textContent = sponsor.descricao || '';
+  const rotatorLink = byId('spRotatorLink');
+  if (rotatorLink) rotatorLink.innerHTML = sponsorLinkBadge(sponsor, 'mt-1.5');
   byId('spRotatorDots').innerHTML = items.length < 2 ? '' : items.map((_, idx) => `
     <button type="button" onclick="goToSponsorSlide(${idx})" class="h-2 rounded-full transition-all cursor-pointer ${idx === index ? 'w-6 bg-cyanbrand-600' : 'w-2 bg-slate-300 hover:bg-slate-400'}" aria-label="Patrocinador ${idx + 1}"></button>
   `).join('');
@@ -404,7 +406,8 @@ function renderSponsors() {
       <div class="grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 flex flex-col items-center justify-center bg-white rounded-2xl p-6 border border-slate-100 shadow-inner">
           <span class="px-3 py-1 rounded-full bg-cyanbrand-100 text-cyanbrand-600 text-[10px] font-extrabold uppercase tracking-widest mb-4">Patrocinador Master Oficial</span>
-          ${sponsorLogoHtml(sp, 'max-h-28 sm:max-h-32 w-auto object-contain', 'px-6 py-4 rounded-2xl bg-sapphire-50 border border-sapphire-100 font-display text-3xl font-extrabold uppercase text-sapphire-900 text-center')}
+          ${sponsorLinkWrap(sp, sponsorLogoHtml(sp, 'max-h-28 sm:max-h-32 w-auto object-contain', 'px-6 py-4 rounded-2xl bg-sapphire-50 border border-sapphire-100 font-display text-3xl font-extrabold uppercase text-sapphire-900 text-center'), 'inline-flex items-center justify-center p-1')}
+          ${sponsorLinkBadge(sp, 'mt-4')}
         </div>
         <div class="lg:col-span-7 space-y-3 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-trophy-600"><span>Parceiro Oficial • Maracanaú Master Vôlei Masculino</span></div>
@@ -434,10 +437,13 @@ function renderSponsors() {
         <div>
           <span class="inline-block px-3 py-1 rounded-full bg-sapphire-100 text-sapphire-800 text-[10px] font-extrabold uppercase tracking-wider">${escapeHtml(sp.tier)}</span>
           <div class="mt-4 mb-3 flex items-center justify-center h-20">
-            ${sponsorLogoHtml(sp, 'max-h-20 max-w-full object-contain rounded-lg', 'px-4 py-2.5 rounded-xl bg-sapphire-50 border border-sapphire-100 font-display text-2xl font-extrabold uppercase tracking-wide text-sapphire-900')}
+            ${sponsorLinkWrap(sp, sponsorLogoHtml(sp, 'max-h-20 max-w-full object-contain rounded-lg', 'px-4 py-2.5 rounded-xl bg-sapphire-50 border border-sapphire-100 font-display text-2xl font-extrabold uppercase tracking-wide text-sapphire-900'), 'inline-flex items-center justify-center h-20 p-1')}
           </div>
         </div>
-        <p class="text-xs text-ink-700 font-medium leading-relaxed border-t border-slate-100 pt-3">${escapeHtml(sp.descricao)}</p>
+        <div class="border-t border-slate-100 pt-3 space-y-2.5">
+          <p class="text-xs text-ink-700 font-medium leading-relaxed">${escapeHtml(sp.descricao)}</p>
+          ${sponsorLinkBadge(sp)}
+        </div>
       </div>
     `;
   }).join('');
