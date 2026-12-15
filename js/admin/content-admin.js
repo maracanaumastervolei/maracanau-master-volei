@@ -295,12 +295,52 @@ async function previewSponsorLogo(input) {
   }
 }
 
+function selectedSponsorLinkType() {
+  const checked = document.querySelector('input[name="spLinkType"]:checked');
+  return checked ? checked.value : '';
+}
+
+function setSponsorLinkType(type) {
+  document.querySelectorAll('input[name="spLinkType"]').forEach((input) => {
+    input.checked = input.value === (type || '');
+  });
+  onSponsorLinkTypeChange();
+}
+
+function onSponsorLinkTypeChange() {
+  const type = selectedSponsorLinkType();
+  const config = SPONSOR_LINK_TYPES[type];
+  toggleHidden(byId('spLinkFieldBox'), !config);
+  if (config) {
+    byId('newSpLink').placeholder = config.placeholder;
+    byId('spLinkHelp').textContent = config.help;
+    byId('newSpLink').focus();
+  }
+  updateSponsorLinkPreview();
+}
+
+function updateSponsorLinkPreview() {
+  const status = byId('spLinkStatus');
+  const type = selectedSponsorLinkType();
+  const raw = byId('newSpLink').value.trim();
+  if (!type || !raw) {
+    status.innerHTML = '';
+    return;
+  }
+  const url = buildSponsorUrl(type, raw);
+  status.innerHTML = url
+    ? `<span class="text-emerald-700">✓ Link pronto.</span> <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-cyanbrand-600 underline">Testar link</a>`
+    : '<span class="text-red-600">Confira o que foi digitado: o link ainda não é válido.</span>';
+}
+
 function resetSponsorForm() {
   byId('editSpId').value = '';
   byId('newSpName').value = '';
   byId('newSpTier').value = 'PATROCINADOR MASTER';
   byId('newSpDesc').value = '';
   byId('newSpLogo').value = '';
+  byId('newSpLink').value = '';
+  setSponsorLinkType('');
   byId('spFormTitle').textContent = 'Cadastrar Empresa & Logo';
   byId('saveSpBtn').textContent = 'Salvar Patrocinador no Site';
   toggleHidden(byId('cancelEditSpBtn'), true);
@@ -316,6 +356,8 @@ function editSponsor(id) {
   byId('newSpName').value = sponsor.nome || '';
   byId('newSpTier').value = sponsor.available ? SPONSOR_SLOT_TIER : sponsor.tier;
   byId('newSpDesc').value = sponsor.descricao || '';
+  byId('newSpLink').value = sponsor.link || '';
+  setSponsorLinkType(SPONSOR_LINK_TYPES[sponsor.linkTipo] ? sponsor.linkTipo : '');
   byId('spFormTitle').textContent = 'Editar Empresa / Trocar Logo';
   byId('saveSpBtn').textContent = 'Atualizar Empresa e Logo';
   toggleHidden(byId('cancelEditSpBtn'), false);
@@ -333,16 +375,29 @@ async function saveSponsorEntry(button) {
     nome: byId('newSpName').value.trim(),
     tier,
     descricao: byId('newSpDesc').value.trim(),
-    available: tier === SPONSOR_SLOT_TIER
+    available: tier === SPONSOR_SLOT_TIER,
+    linkTipo: selectedSponsorLinkType(),
+    link: byId('newSpLink').value.trim()
   };
   if (!sponsor.nome || !sponsor.descricao) {
     showToast('Informe o nome e a descrição.', 'error');
+    return;
+  }
+  if (!sponsor.linkTipo) sponsor.link = '';
+  if (sponsor.linkTipo === 'whatsapp') sponsor.link = sponsor.link.replace(/\D/g, '');
+  sponsor.link = sponsor.link.replace(/^[=+]+/, '');
+  if (sponsor.linkTipo && !buildSponsorUrl(sponsor.linkTipo, sponsor.link)) {
+    showToast(`Confira o ${SPONSOR_LINK_TYPES[sponsor.linkTipo].label} informado: o link não é válido.`, 'error');
+    byId('newSpLink').focus();
     return;
   }
   if (pendingUploads.sponsorLogo) sponsor.logo = pendingUploads.sponsorLogo;
 
   const saved = await runWithButton(button, () => adminSave('sponsors', sponsor), { successMessage: 'Patrocinador salvo no site.' });
   if (saved) {
+    if (sponsor.linkTipo && String(saved.link == null ? '' : saved.link) !== sponsor.link) {
+      showToast('A empresa foi salva, mas a planilha não guardou o link. Inclua as colunas linkTipo e link no Apps Script (veja LEIA-ME).', 'error');
+    }
     resetSponsorForm();
     afterSponsorsChanged();
   }
@@ -363,6 +418,7 @@ function renderAdminSponsors() {
       <div class="min-w-0">
         <span class="text-[10px] font-extrabold uppercase text-trophy-600">${escapeHtml(s.available ? 'Cota disponível' : s.tier)}</span>
         <p class="font-bold text-sm text-sapphire-950 truncate">${escapeHtml(s.nome)}</p>
+        ${sponsorLinkUrl(s) ? `<p class="text-[11px] font-bold text-cyanbrand-600 truncate">Clique abre: ${escapeHtml(SPONSOR_LINK_TYPES[s.linkTipo].label)} • ${escapeHtml(s.link)}</p>` : (s.available ? '' : '<p class="text-[11px] text-ink-500">Sem link no clique da logo</p>')}
       </div>
     `, listButton('Trocar Logo / Editar', 'editSponsor', s.id) + listButton('Excluir', 'deleteSponsor', s.id, 'danger'))).join('')
     : emptyListMessage('Nenhum patrocinador cadastrado ainda.');
